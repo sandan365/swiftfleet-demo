@@ -10,7 +10,7 @@ The scenario is **Black Friday, 27 November 2026**: nearby merchant menus have
 20–30% discounts and rides have **15% off**. Historical timestamps are synthetic;
 live traffic runs against your actual clock. All prices are in EUR integer cents.
 
-**Start with the lightweight stage. Run the larger stages separately.** Eight GB
+**Start with the lightweight stage. Run the larger stages separately.** 8 GB
 is enough to explore these components in stages; running all of them together
 would leave too little room for your operating system. Exact capacity depends on
 your i7 generation, operating system, disk and other applications.

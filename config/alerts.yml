@@ -1,0 +1,28 @@
+groups:
+  - name: swiftfleet
+    rules:
+      - alert: SwiftFleetAPIUnavailable
+        expr: up{job="swiftfleet"} == 0
+        for: 20s
+        labels: {severity: critical}
+        annotations: {summary: "The local SwiftFleet API cannot be scraped"}
+      - alert: SwiftFleetBacklog
+        expr: swiftfleet_pending > 50 or swiftfleet_oldest_pending_seconds > 10
+        for: 20s
+        labels: {severity: warning}
+        annotations: {summary: "Pending orders or queue age exceed the demo target"}
+      - alert: SwiftFleetAdmissionShedding
+        expr: sum(rate(swiftfleet_http_requests_total{status="429"}[1m])) / clamp_min(sum(rate(swiftfleet_http_requests_total[1m])), 0.001) > 0.2
+        for: 20s
+        labels: {severity: warning}
+        annotations: {summary: "More than 20 percent of order attempts are being rejected"}
+      - alert: SwiftFleetBrokerUnavailable
+        expr: swiftfleet_kafka_healthy == 0
+        for: 20s
+        labels: {severity: critical}
+        annotations: {summary: "Kafka is unavailable; inspect the durable outbox"}
+      - alert: SwiftFleetPoisonEvents
+        expr: swiftfleet_dead_letters > 0
+        for: 5s
+        labels: {severity: warning}
+        annotations: {summary: "Inspect the local dead_letters table"}

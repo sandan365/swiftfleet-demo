@@ -1,0 +1,2 @@
+-r requirements-ml.txt
+confluent-kafka==2.8.2

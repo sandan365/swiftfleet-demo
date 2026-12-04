@@ -1,0 +1,2 @@
+-r requirements-core.txt
+mlflow==2.22.1

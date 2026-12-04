@@ -1,0 +1,9 @@
+.git
+.env
+.venv
+.airflow-venv
+.airflow
+data
+__pycache__
+*.pyc
+*.zip
